@@ -1,0 +1,361 @@
+{
+  "source": "examples\\sample_events.csv",
+  "rows": 33,
+  "columns": 9,
+  "verdict": "blocked",
+  "totals": {
+    "error": 7,
+    "warning": 18,
+    "info": 2
+  },
+  "checks": [
+    {
+      "name": "schema",
+      "title": "Schema and structure",
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": null,
+          "line": null,
+          "value": null,
+          "message": "ragged row: line 33: expected 9 fields, found 8",
+          "evidence": {}
+        },
+        {
+          "severity": "info",
+          "column": "source",
+          "line": null,
+          "value": "BMKG",
+          "message": "column carries a single distinct value",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "name": "duplicates",
+      "title": "Duplicate records",
+      "passed": false,
+      "counts": {
+        "error": 2,
+        "warning": 0,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "column": null,
+          "line": 11,
+          "value": null,
+          "message": "exact duplicate of an earlier row",
+          "evidence": {
+            "first_seen_line": "10"
+          }
+        },
+        {
+          "severity": "error",
+          "column": "event_id",
+          "line": 11,
+          "value": "EV009",
+          "message": "key ['event_id'] repeats an earlier row",
+          "evidence": {
+            "first_seen_line": "10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "missing",
+      "title": "Missing values",
+      "passed": false,
+      "counts": {
+        "error": 2,
+        "warning": 2,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "error",
+          "column": "latitude",
+          "line": null,
+          "value": null,
+          "message": "1 of 33 cells empty (3.0%)",
+          "evidence": {
+            "sample_lines": "7"
+          }
+        },
+        {
+          "severity": "error",
+          "column": "longitude",
+          "line": null,
+          "value": null,
+          "message": "1 of 33 cells empty (3.0%)",
+          "evidence": {
+            "sample_lines": "7"
+          }
+        },
+        {
+          "severity": "warning",
+          "column": "magnitude",
+          "line": null,
+          "value": null,
+          "message": "1 of 33 cells empty (3.0%)",
+          "evidence": {
+            "sample_lines": "19"
+          }
+        },
+        {
+          "severity": "warning",
+          "column": "quality_flag",
+          "line": null,
+          "value": null,
+          "message": "1 of 33 cells empty (3.0%)",
+          "evidence": {
+            "sample_lines": "33"
+          }
+        }
+      ]
+    },
+    {
+      "name": "whitespace",
+      "title": "Text hygiene",
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": "region",
+          "line": null,
+          "value": null,
+          "message": "1 padded, 0 with double spaces, 0 with non-breaking spaces",
+          "evidence": {
+            "sample_lines": "5"
+          }
+        },
+        {
+          "severity": "info",
+          "column": "region",
+          "line": null,
+          "value": "Java vs java",
+          "message": "1 values differ only by letter case, which splits group-by results",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "name": "units",
+      "title": "Measurement units",
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": "depth_km",
+          "line": null,
+          "value": null,
+          "message": "mixed units inside one family: km (30), mi (1), m (1); convert to m before aggregating",
+          "evidence": {
+            "sample_lines": "2, 3, 4, 5, 6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric",
+      "title": "Numeric parsing",
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": "depth_km",
+          "line": null,
+          "value": null,
+          "message": "33 cells do not parse as numbers (0.0% do)",
+          "evidence": {
+            "sample_lines": "2, 3, 4, 5, 6",
+            "sample_values": "'12 km', '4.2 mi', '8000 m'"
+          }
+        }
+      ]
+    },
+    {
+      "name": "outliers",
+      "title": "Outliers",
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 8,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": "latitude",
+          "line": 8,
+          "value": "95.2",
+          "message": "outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "latitude",
+          "line": 9,
+          "value": "0",
+          "message": "outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "latitude",
+          "line": 34,
+          "value": "106.42",
+          "message": "outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "longitude",
+          "line": 9,
+          "value": "0",
+          "message": "outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "longitude",
+          "line": 29,
+          "value": "111.55",
+          "message": "outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "longitude",
+          "line": 34,
+          "value": "-6.77",
+          "message": "outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "magnitude",
+          "line": 9,
+          "value": "2.8",
+          "message": "outside IQR fences [3.1, 5.5]; 2 column values flagged by MAD",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": "magnitude",
+          "line": 20,
+          "value": "9.4",
+          "message": "outside IQR fences [3.1, 5.5]; 2 column values flagged by MAD",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "name": "coordinates",
+      "title": "Coordinates",
+      "passed": false,
+      "counts": {
+        "error": 3,
+        "warning": 2,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": null,
+          "line": 7,
+          "value": null,
+          "message": "both coordinates are empty",
+          "evidence": {}
+        },
+        {
+          "severity": "error",
+          "column": "latitude",
+          "line": 8,
+          "value": "95.2, 106.1",
+          "message": "latitude outside [-90, 90]",
+          "evidence": {}
+        },
+        {
+          "severity": "warning",
+          "column": null,
+          "line": 9,
+          "value": null,
+          "message": "(0, 0) is usually a default, not a real location",
+          "evidence": {}
+        },
+        {
+          "severity": "error",
+          "column": "latitude",
+          "line": 34,
+          "value": "106.42, -6.77",
+          "message": "latitude outside [-90, 90]",
+          "evidence": {}
+        },
+        {
+          "severity": "error",
+          "column": null,
+          "line": 34,
+          "value": "106.42, -6.77",
+          "message": "latitude exceeds 90 and longitude fits it: axes look swapped",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "name": "dates",
+      "title": "Dates",
+      "passed": true,
+      "counts": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "issues": [
+        {
+          "severity": "warning",
+          "column": "event_time",
+          "line": null,
+          "value": null,
+          "message": "1 values are not recognisable dates",
+          "evidence": {
+            "sample_lines": "27",
+            "sample_values": "2026-13-45"
+          }
+        },
+        {
+          "severity": "warning",
+          "column": "event_time",
+          "line": null,
+          "value": null,
+          "message": "1 values parse as both day-first and month-first; pin the format explicitly",
+          "evidence": {
+            "sample_lines": "26"
+          }
+        }
+      ]
+    }
+  ]
+}

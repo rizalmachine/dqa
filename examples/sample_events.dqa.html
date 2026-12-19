@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality report: examples\sample_events.csv</title>
+<style>
+:root {
+  --ink: #17202a;
+  --muted: #5d6d7e;
+  --line: #e3e8ee;
+  --bg: #ffffff;
+  --panel: #f7f9fb;
+  --error: #b42318;
+  --error-bg: #fef3f2;
+  --warning: #b54708;
+  --warning-bg: #fffaeb;
+  --info: #175cd3;
+  --info-bg: #eff8ff;
+  --ok: #067647;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 40px 24px 80px;
+  font: 15px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+main { max-width: 1000px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 17px; margin: 40px 0 12px; }
+.sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+.sub code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.card {
+  flex: 1 1 150px; padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--panel);
+}
+.card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .value { font-size: 24px; font-weight: 650; margin-top: 2px; }
+.card.error .value { color: var(--error); }
+.card.warning .value { color: var(--warning); }
+.card.info .value { color: var(--info); }
+.card.ok .value { color: var(--ok); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 99px;
+  font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.badge.error { color: var(--error); background: var(--error-bg); }
+.badge.warning { color: var(--warning); background: var(--warning-bg); }
+.badge.info { color: var(--info); background: var(--info-bg); }
+.badge.ok { color: var(--ok); background: #ecfdf3; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; min-width: 40px; }
+.bar span { display: block; height: 100%; background: var(--warning); }
+.check { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 14px; overflow: hidden; }
+.check > header {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.check > header strong { font-size: 15px; }
+.check > header .meta { font-size: 12px; color: var(--muted); }
+.check table { font-size: 13px; }
+.check td.msg { width: 45%; }
+.evidence { color: var(--muted); font-size: 12px; }
+.note { padding: 12px 16px; color: var(--muted); font-size: 13px; }
+.more { padding: 10px 16px; color: var(--muted); font-size: 12px; background: var(--panel); }
+footer { margin-top: 48px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; }
+@media print { body { padding: 0; } .check { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Data quality report</h1>
+  <p class="sub"><code>examples\sample_events.csv</code> &middot; 33 rows &middot; 9 columns &middot; generated 2026-12-19 18:02 UTC</p>
+
+  <div class="cards">
+    <div class="card ">
+      <div class="label">Verdict</div>
+      <div class="value" style="font-size:19px">blocked</div>
+    </div>
+    <div class="card error"><div class="label">Errors</div><div class="value">7</div></div>
+    <div class="card warning"><div class="label">Warnings</div><div class="value">18</div></div>
+    <div class="card info"><div class="label">Info</div><div class="value">2</div></div>
+  </div>
+
+  <h2>Checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th class="num">Err</th><th class="num">Warn</th><th class="num">Info</th><th>Volume</th><th>Status</th></tr></thead>
+    <tbody>
+<tr><td><strong>Schema and structure</strong><br><span class='evidence'>schema</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'>1</td><td><div class='bar'><span style='width:25%'></span></div></td><td><span class='badge warning'>warning</span></td></tr>
+<tr><td><strong>Duplicate records</strong><br><span class='evidence'>duplicates</span></td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td><td><div class='bar'><span style='width:25%'></span></div></td><td><span class='badge error'>error</span></td></tr>
+<tr><td><strong>Missing values</strong><br><span class='evidence'>missing</span></td><td class='num'>2</td><td class='num'>2</td><td class='num'>0</td><td><div class='bar'><span style='width:50%'></span></div></td><td><span class='badge error'>error</span></td></tr>
+<tr><td><strong>Text hygiene</strong><br><span class='evidence'>whitespace</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'>1</td><td><div class='bar'><span style='width:25%'></span></div></td><td><span class='badge warning'>warning</span></td></tr>
+<tr><td><strong>Measurement units</strong><br><span class='evidence'>units</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td><td><div class='bar'><span style='width:12%'></span></div></td><td><span class='badge warning'>warning</span></td></tr>
+<tr><td><strong>Numeric parsing</strong><br><span class='evidence'>numeric</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td><td><div class='bar'><span style='width:12%'></span></div></td><td><span class='badge warning'>warning</span></td></tr>
+<tr><td><strong>Outliers</strong><br><span class='evidence'>outliers</span></td><td class='num'>0</td><td class='num'>8</td><td class='num'>0</td><td><div class='bar'><span style='width:100%'></span></div></td><td><span class='badge warning'>warning</span></td></tr>
+<tr><td><strong>Coordinates</strong><br><span class='evidence'>coordinates</span></td><td class='num'>3</td><td class='num'>2</td><td class='num'>0</td><td><div class='bar'><span style='width:62%'></span></div></td><td><span class='badge error'>error</span></td></tr>
+<tr><td><strong>Dates</strong><br><span class='evidence'>dates</span></td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td><div class='bar'><span style='width:25%'></span></div></td><td><span class='badge warning'>warning</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Findings</h2>
+<section class='check'><header><strong>Schema and structure</strong><span class='meta'>0 error / 1 warning / 1 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge warning'>warning</span></td><td></td><td class='num'></td><td><code></code></td><td class='msg'>ragged row: line 33: expected 9 fields, found 8</td></tr><tr><td><span class='badge info'>info</span></td><td>source</td><td class='num'></td><td><code>BMKG</code></td><td class='msg'>column carries a single distinct value</td></tr></tbody></table></section>
+<section class='check'><header><strong>Duplicate records</strong><span class='meta'>2 error / 0 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge error'>error</span></td><td></td><td class='num'>11</td><td><code></code></td><td class='msg'>exact duplicate of an earlier row <span class='evidence'>(first_seen_line: 10)</span></td></tr><tr><td><span class='badge error'>error</span></td><td>event_id</td><td class='num'>11</td><td><code>EV009</code></td><td class='msg'>key [&#x27;event_id&#x27;] repeats an earlier row <span class='evidence'>(first_seen_line: 10)</span></td></tr></tbody></table></section>
+<section class='check'><header><strong>Missing values</strong><span class='meta'>2 error / 2 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge error'>error</span></td><td>latitude</td><td class='num'></td><td><code></code></td><td class='msg'>1 of 33 cells empty (3.0%) <span class='evidence'>(sample_lines: 7)</span></td></tr><tr><td><span class='badge error'>error</span></td><td>longitude</td><td class='num'></td><td><code></code></td><td class='msg'>1 of 33 cells empty (3.0%) <span class='evidence'>(sample_lines: 7)</span></td></tr><tr><td><span class='badge warning'>warning</span></td><td>magnitude</td><td class='num'></td><td><code></code></td><td class='msg'>1 of 33 cells empty (3.0%) <span class='evidence'>(sample_lines: 19)</span></td></tr><tr><td><span class='badge warning'>warning</span></td><td>quality_flag</td><td class='num'></td><td><code></code></td><td class='msg'>1 of 33 cells empty (3.0%) <span class='evidence'>(sample_lines: 33)</span></td></tr></tbody></table></section>
+<section class='check'><header><strong>Text hygiene</strong><span class='meta'>0 error / 1 warning / 1 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge warning'>warning</span></td><td>region</td><td class='num'></td><td><code></code></td><td class='msg'>1 padded, 0 with double spaces, 0 with non-breaking spaces <span class='evidence'>(sample_lines: 5)</span></td></tr><tr><td><span class='badge info'>info</span></td><td>region</td><td class='num'></td><td><code>Java vs java</code></td><td class='msg'>1 values differ only by letter case, which splits group-by results</td></tr></tbody></table></section>
+<section class='check'><header><strong>Measurement units</strong><span class='meta'>0 error / 1 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge warning'>warning</span></td><td>depth_km</td><td class='num'></td><td><code></code></td><td class='msg'>mixed units inside one family: km (30), mi (1), m (1); convert to m before aggregating <span class='evidence'>(sample_lines: 2, 3, 4, 5, 6)</span></td></tr></tbody></table></section>
+<section class='check'><header><strong>Numeric parsing</strong><span class='meta'>0 error / 1 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge warning'>warning</span></td><td>depth_km</td><td class='num'></td><td><code></code></td><td class='msg'>33 cells do not parse as numbers (0.0% do) <span class='evidence'>(sample_lines: 2, 3, 4, 5, 6, sample_values: &#x27;12 km&#x27;, &#x27;4.2 mi&#x27;, &#x27;8000 m&#x27;)</span></td></tr></tbody></table></section>
+<section class='check'><header><strong>Outliers</strong><span class='meta'>0 error / 8 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge warning'>warning</span></td><td>latitude</td><td class='num'>8</td><td><code>95.2</code></td><td class='msg'>outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>latitude</td><td class='num'>9</td><td><code>0</code></td><td class='msg'>outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>longitude</td><td class='num'>9</td><td><code>0</code></td><td class='msg'>outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>magnitude</td><td class='num'>9</td><td><code>2.8</code></td><td class='msg'>outside IQR fences [3.1, 5.5]; 2 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>magnitude</td><td class='num'>20</td><td><code>9.4</code></td><td class='msg'>outside IQR fences [3.1, 5.5]; 2 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>longitude</td><td class='num'>29</td><td><code>111.55</code></td><td class='msg'>outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>latitude</td><td class='num'>34</td><td><code>106.42</code></td><td class='msg'>outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD</td></tr><tr><td><span class='badge warning'>warning</span></td><td>longitude</td><td class='num'>34</td><td><code>-6.77</code></td><td class='msg'>outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD</td></tr></tbody></table></section>
+<section class='check'><header><strong>Coordinates</strong><span class='meta'>3 error / 2 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge error'>error</span></td><td>latitude</td><td class='num'>8</td><td><code>95.2, 106.1</code></td><td class='msg'>latitude outside [-90, 90]</td></tr><tr><td><span class='badge error'>error</span></td><td>latitude</td><td class='num'>34</td><td><code>106.42, -6.77</code></td><td class='msg'>latitude outside [-90, 90]</td></tr><tr><td><span class='badge error'>error</span></td><td></td><td class='num'>34</td><td><code>106.42, -6.77</code></td><td class='msg'>latitude exceeds 90 and longitude fits it: axes look swapped</td></tr><tr><td><span class='badge warning'>warning</span></td><td></td><td class='num'>7</td><td><code></code></td><td class='msg'>both coordinates are empty</td></tr><tr><td><span class='badge warning'>warning</span></td><td></td><td class='num'>9</td><td><code></code></td><td class='msg'>(0, 0) is usually a default, not a real location</td></tr></tbody></table><div class='note'>reading latitude / longitude</div></section>
+<section class='check'><header><strong>Dates</strong><span class='meta'>0 error / 2 warning / 0 info</span></header><table><thead><tr><th>Severity</th><th>Column</th><th>Line</th><th>Value</th><th class='msg'>Finding</th></tr></thead><tbody><tr><td><span class='badge warning'>warning</span></td><td>event_time</td><td class='num'></td><td><code></code></td><td class='msg'>1 values are not recognisable dates <span class='evidence'>(sample_lines: 27, sample_values: 2026-13-45)</span></td></tr><tr><td><span class='badge warning'>warning</span></td><td>event_time</td><td class='num'></td><td><code></code></td><td class='msg'>1 values parse as both day-first and month-first; pin the format explicitly <span class='evidence'>(sample_lines: 26)</span></td></tr></tbody></table></section>
+
+  <footer>
+    Line numbers are 1-based and include the header row, so they match a spreadsheet.
+    No value in the source file was modified: this report observes, it does not repair.
+  </footer>
+</main>
+</body>
+</html>

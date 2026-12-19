@@ -1,0 +1,22 @@
+# Audit configuration for examples/sample_events.csv
+# Every section is optional: delete what you do not need.
+
+[columns]
+key = ["event_id"]
+latitude = "latitude"
+longitude = "longitude"
+required = ["event_id", "event_time", "latitude", "longitude"]
+units = ["depth_km"]
+dates = ["event_time"]
+
+[thresholds]
+# A column is an error when more than this share of its cells are empty.
+missing_rate_error = 0.2
+# Tukey fence multiplier for the outlier check.
+outlier_iqr_k = 1.5
+
+[output]
+# Findings shown per check in the HTML report.
+sample_rows = 25
+# error | warning | info | never
+fail_on = "error"
