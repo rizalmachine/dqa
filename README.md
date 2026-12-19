@@ -1,5 +1,7 @@
 # dqa — dataset quality audit
 
+[![tests](https://github.com/rizalmachine/dqa/actions/workflows/tests.yml/badge.svg)](https://github.com/rizalmachine/dqa/actions/workflows/tests.yml)
+
 A small command-line tool that audits a CSV dataset and writes a readable HTML report where every finding points back to the exact row that caused it.
 
 No runtime dependencies. Python 3.11+. It reports problems, it never silently repairs them.
