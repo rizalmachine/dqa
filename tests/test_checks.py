@@ -21,6 +21,13 @@ def test_exact_duplicate_reports_first_occurrence():
     assert result.issues[0].evidence["first_seen_line"] == "2"
 
 
+def test_exact_duplicate_not_also_reported_as_key_duplicate():
+    table = make_table(["id", "v"], [["1", "a"], ["2", "b"], ["1", "a"]])
+    result = checks.check_duplicates(table, Context(key_columns=["id"]))
+    assert len(result.issues) == 1
+    assert "exact duplicate" in result.issues[0].message
+
+
 def test_key_duplicate_reports_second_row():
     table = make_table(
         ["id", "v"], [["1", "a"], ["2", "b"], ["1", "c"]]
@@ -148,3 +155,18 @@ def test_numeric_check_reports_broken_cells():
     rows.append(["four"])
     result = checks.check_numeric(make_table(["magnitude"], rows), Context())
     assert any(issue.severity is Severity.WARNING for issue in result.issues)
+
+
+def test_numeric_check_skips_declared_unit_columns():
+    table = make_table(["weight"], [["43.2 kg"], ["6.0 kg"], ["10.0 lb"]])
+    result = checks.check_numeric(table, Context(unit_columns=["weight"]))
+    assert result.issues == []
+
+
+def test_numeric_check_reads_thousands_separators():
+    amounts = ["450,000", "1,200,000", "4,500,000", "2,750,000", "3,100,000",
+               "800,000", "1,900,000", "2,200,000", "3,400,000"]
+    rows = [[amount] for amount in amounts] + [["1.2 juta"]]
+    result = checks.check_numeric(make_table(["amount"], rows), Context())
+    messages = " ".join(issue.message for issue in result.issues)
+    assert "1 cell" in messages

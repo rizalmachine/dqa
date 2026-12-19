@@ -121,7 +121,7 @@ src/dqa/
   checks.py    the nine checks and the registry
   report.py    self-contained HTML rendering
   cli.py       argument parsing, exit codes, JSON summary
-tests/         62 tests, no network, no fixtures on disk
+tests/         68 tests, no network, no fixtures on disk
 examples/      synthetic event catalogue with planted defects
 ```
 

@@ -37,6 +37,18 @@ def _blank_row(row: list[str]) -> bool:
     return all(cell.strip() == "" for cell in row)
 
 
+def _plural(count: int, singular: str, plural: str | None = None) -> str:
+    if count == 1:
+        return singular
+    return plural or singular + "s"
+
+
+def _format_number(value: float) -> str:
+    if abs(value) >= 1000:
+        return f"{value:,.2f}".rstrip("0").rstrip(".")
+    return f"{value:.6g}"
+
+
 def check_schema(table: Table, ctx: Context) -> CheckResult:
     """Headers, required columns, ragged input, and constant columns."""
     result = CheckResult(name="schema", title="Schema and structure")
@@ -122,6 +134,7 @@ def check_duplicates(table: Table, ctx: Context) -> CheckResult:
     result = CheckResult(name="duplicates", title="Duplicate records")
 
     seen: dict[tuple[str, ...], int] = {}
+    exact_rows: set[int] = set()
     for index, row in enumerate(table.rows):
         if _blank_row(row):
             continue
@@ -130,6 +143,7 @@ def check_duplicates(table: Table, ctx: Context) -> CheckResult:
         if first is None:
             seen[key] = index
             continue
+        exact_rows.add(index)
         result.issues.append(
             Issue(
                 check="duplicates",
@@ -156,6 +170,8 @@ def check_duplicates(table: Table, ctx: Context) -> CheckResult:
     if usable_keys:
         first_seen: dict[tuple[str, ...], int] = {}
         for index in range(table.n_rows):
+            if index in exact_rows:
+                continue
             key = tuple(table.value_at(index, name).strip() for name in usable_keys)
             if all(part == "" for part in key):
                 continue
@@ -352,8 +368,12 @@ def check_numeric(table: Table, ctx: Context) -> CheckResult:
     """Cells that break a column which is otherwise numeric."""
     result = CheckResult(name="numeric", title="Numeric parsing")
 
-    candidates = set(ctx.outlier_columns) | set(ctx.unit_columns)
+    # Unit columns are checked by check_units; treating "43.2 kg" as a failed
+    # number would report the same column twice for two different reasons.
+    candidates = set(ctx.outlier_columns) - set(ctx.unit_columns)
     for name in table.headers:
+        if name in ctx.unit_columns:
+            continue
         values = table.column(name)
         present = [value for value in values if value.strip().lower() not in NULL_TOKENS]
         if not present:
@@ -374,7 +394,11 @@ def check_numeric(table: Table, ctx: Context) -> CheckResult:
             Issue(
                 check="numeric",
                 severity=Severity.WARNING,
-                message=f"{len(broken)} cells do not parse as numbers ({ratio:.1%} do)",
+                message=(
+                    f"{len(broken)} {_plural(len(broken), 'cell')} "
+                    f"{'does not parse as a number' if len(broken) == 1 else 'do not parse as numbers'} "
+                    f"({ratio:.1%} parse fine)"
+                ),
                 column=name,
                 evidence={
                     "sample_lines": ", ".join(str(index + 2) for index in broken[:5]),
@@ -426,12 +450,12 @@ def check_outliers(table: Table, ctx: Context) -> CheckResult:
                     check="outliers",
                     severity=Severity.WARNING,
                     message=(
-                        f"outside IQR fences [{low:.4g}, {high:.4g}]; "
-                        f"{len(mad)} column values flagged by MAD"
+                        f"outside IQR fences [{_format_number(low)}, {_format_number(high)}]; "
+                        f"{len(mad)} column {_plural(len(mad), 'value')} flagged by MAD"
                     ),
                     row=rows[position],
                     column=name,
-                    value=f"{value:.6g}",
+                    value=_format_number(value),
                 )
             )
 
@@ -569,7 +593,8 @@ def check_dates(table: Table, ctx: Context) -> CheckResult:
                 Issue(
                     check="dates",
                     severity=Severity.WARNING,
-                    message=f"{len(bad)} values are not recognisable dates",
+                    message=f"{len(bad)} {_plural(len(bad), 'value')} "
+                    f"{'is' if len(bad) == 1 else 'are'} not recognisable dates",
                     column=name,
                     evidence={
                         "sample_lines": ", ".join(str(index + 2) for index in bad[:5]),
@@ -583,8 +608,9 @@ def check_dates(table: Table, ctx: Context) -> CheckResult:
                     check="dates",
                     severity=Severity.WARNING,
                     message=(
-                        f"{len(ambiguous)} values parse as both day-first and month-first; "
-                        "pin the format explicitly"
+                        f"{len(ambiguous)} {_plural(len(ambiguous), 'value')} "
+                        f"{'parses' if len(ambiguous) == 1 else 'parse'} as both day-first "
+                        "and month-first; pin the format explicitly"
                     ),
                     column=name,
                     evidence={

@@ -3,13 +3,37 @@
 from __future__ import annotations
 
 import math
+import re
 import statistics
 
 NULL_TOKENS = {"", "na", "n/a", "null", "none", "nan", "-", "?"}
+_CURRENCY = re.compile(r"^(?:rp|idr|usd|eur|gbp|sgd|myr|aud|cad|jpy|[$€£¥])\s*", re.IGNORECASE)
+
+
+def _normalise_separators(text: str) -> str:
+    """Turn thousands separators into nothing and decimal commas into points."""
+    if "," in text and "." in text:
+        # The rightmost separator is the decimal one.
+        if text.rfind(",") > text.rfind("."):
+            return text.replace(".", "").replace(",", ".")
+        return text.replace(",", "")
+
+    if "," in text:
+        parts = text.split(",")
+        if len(parts) > 2 or (len(parts) == 2 and len(parts[1]) == 3):
+            return "".join(parts)
+        return text.replace(",", ".")
+
+    if text.count(".") > 1:
+        parts = text.split(".")
+        if all(len(part) == 3 for part in parts[1:]):
+            return "".join(parts)
+
+    return text
 
 
 def parse_number(raw: str | None) -> float | None:
-    """Parse ``"12.4"``, ``" 12.4 "``, ``"1,204.5"`` and ``"12%"``."""
+    """Parse ``"12.4"``, ``"1,204.5"``, ``"4,500,000"`` and ``"12%"``."""
     if raw is None:
         return None
     text = raw.strip()
@@ -17,12 +41,10 @@ def parse_number(raw: str | None) -> float | None:
         return None
     if text.endswith("%"):
         text = text[:-1].strip()
-    if "," in text and "." in text:
-        text = text.replace(",", "")
-    elif text.count(",") == 1 and len(text.split(",")[-1]) == 3:
-        text = text.replace(",", "")
-    else:
-        text = text.replace(",", ".")
+    text = _CURRENCY.sub("", text).replace(" ", "")
+    if not text:
+        return None
+    text = _normalise_separators(text)
     try:
         value = float(text)
     except ValueError:
