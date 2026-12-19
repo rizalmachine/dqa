@@ -4,8 +4,8 @@
   "columns": 9,
   "verdict": "blocked",
   "totals": {
-    "error": 7,
-    "warning": 18,
+    "error": 6,
+    "warning": 17,
     "info": 2
   },
   "checks": [
@@ -42,7 +42,7 @@
       "title": "Duplicate records",
       "passed": false,
       "counts": {
-        "error": 2,
+        "error": 1,
         "warning": 0,
         "info": 0
       },
@@ -53,16 +53,6 @@
           "line": 11,
           "value": null,
           "message": "exact duplicate of an earlier row",
-          "evidence": {
-            "first_seen_line": "10"
-          }
-        },
-        {
-          "severity": "error",
-          "column": "event_id",
-          "line": 11,
-          "value": "EV009",
-          "message": "key ['event_id'] repeats an earlier row",
           "evidence": {
             "first_seen_line": "10"
           }
@@ -179,22 +169,10 @@
       "passed": true,
       "counts": {
         "error": 0,
-        "warning": 1,
+        "warning": 0,
         "info": 0
       },
-      "issues": [
-        {
-          "severity": "warning",
-          "column": "depth_km",
-          "line": null,
-          "value": null,
-          "message": "33 cells do not parse as numbers (0.0% do)",
-          "evidence": {
-            "sample_lines": "2, 3, 4, 5, 6",
-            "sample_values": "'12 km', '4.2 mi', '8000 m'"
-          }
-        }
-      ]
+      "issues": []
     },
     {
       "name": "outliers",
@@ -211,7 +189,7 @@
           "column": "latitude",
           "line": 8,
           "value": "95.2",
-          "message": "outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD",
+          "message": "outside IQR fences [-8.85875, -4.56875]; 3 column values flagged by MAD",
           "evidence": {}
         },
         {
@@ -219,7 +197,7 @@
           "column": "latitude",
           "line": 9,
           "value": "0",
-          "message": "outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD",
+          "message": "outside IQR fences [-8.85875, -4.56875]; 3 column values flagged by MAD",
           "evidence": {}
         },
         {
@@ -227,7 +205,7 @@
           "column": "latitude",
           "line": 34,
           "value": "106.42",
-          "message": "outside IQR fences [-8.859, -4.569]; 3 column values flagged by MAD",
+          "message": "outside IQR fences [-8.85875, -4.56875]; 3 column values flagged by MAD",
           "evidence": {}
         },
         {
@@ -235,7 +213,7 @@
           "column": "longitude",
           "line": 9,
           "value": "0",
-          "message": "outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD",
+          "message": "outside IQR fences [103.269, 111.279]; 2 column values flagged by MAD",
           "evidence": {}
         },
         {
@@ -243,7 +221,7 @@
           "column": "longitude",
           "line": 29,
           "value": "111.55",
-          "message": "outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD",
+          "message": "outside IQR fences [103.269, 111.279]; 2 column values flagged by MAD",
           "evidence": {}
         },
         {
@@ -251,7 +229,7 @@
           "column": "longitude",
           "line": 34,
           "value": "-6.77",
-          "message": "outside IQR fences [103.3, 111.3]; 2 column values flagged by MAD",
+          "message": "outside IQR fences [103.269, 111.279]; 2 column values flagged by MAD",
           "evidence": {}
         },
         {
@@ -339,7 +317,7 @@
           "column": "event_time",
           "line": null,
           "value": null,
-          "message": "1 values are not recognisable dates",
+          "message": "1 value is not recognisable dates",
           "evidence": {
             "sample_lines": "27",
             "sample_values": "2026-13-45"
@@ -350,7 +328,7 @@
           "column": "event_time",
           "line": null,
           "value": null,
-          "message": "1 values parse as both day-first and month-first; pin the format explicitly",
+          "message": "1 value parses as both day-first and month-first; pin the format explicitly",
           "evidence": {
             "sample_lines": "26"
           }

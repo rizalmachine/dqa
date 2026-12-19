@@ -12,15 +12,14 @@ dqa: examples\sample_events.csv
   33 rows, 9 columns
   verdict: blocked
   - schema         0 error   1 warn   1 info
-  - duplicates     2 error   0 warn   0 info
+  - duplicates     1 error   0 warn   0 info
   - missing        2 error   2 warn   0 info
   - whitespace     0 error   1 warn   1 info
   - units          0 error   1 warn   0 info
-  - numeric        0 error   1 warn   0 info
   - outliers       0 error   8 warn   0 info
   - coordinates    3 error   2 warn   0 info
   - dates          0 error   2 warn   0 info
-  total: 7 error, 18 warning, 2 info
+  total: 6 error, 17 warning, 2 info
   report: examples\sample_events.dqa.html
 ```
 
